@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- FONT BAGUS --><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet"><title>𝗚𝗿𝗮𝗮𝗦𝘁𝗼𝗿𝗲 — 𝗔𝗹𝗹 𝗣𝗮𝘆𝗺𝗲𝗻𝘁 𝗚𝗿𝗮𝗮𝗦𝘁𝗼𝗿𝗲</title><style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #0b0f2a, #020617);
+  color: white;
+  text-align: center;
+}
+
+/* HEADER */
+.header {
+  padding: 15px;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+/* PP */
+.circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 3px solid cyan;
+  overflow: hidden;
+  margin: 20px auto;
+  animation: glow 2s infinite;
+}
+
+.circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* TITLE */
+h1 {
+  margin: 10px 0;
+  font-weight: 700;
+  text-shadow: 0 0 15px cyan;
+}
+
+.badge {
+  background: #0ea5e9;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  display: inline-block;
+}
+
+/* SECTION */
+.section-title {
+  text-align: left;
+  margin: 20px;
+  font-size: 13px;
+  opacity: 0.6;
+  letter-spacing: 1px;
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.05);
+  margin: 10px 20px;
+  padding: 15px;
+  border-radius: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.3s;
+}
+
+.card:hover {
+  box-shadow: 0 0 15px cyan;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+}
+
+.icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+.dana { background: #2563eb; }
+.ovo { background: #7c3aed; }
+.gopay { background: #06b6d4; }
+
+.text {
+  text-align: left;
+}
+
+.actions button {
+  margin-left: 5px;
+  border: none;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.actions button:hover {
+  background: cyan;
+  color: black;
+}
+
+/* QR */
+.qr img {
+  width: 200px;
+  border-radius: 10px;
+  margin-top: 10px;
+  cursor: pointer;
+  animation: glow 3s infinite;
+}
+
+/* POPUP QR */
+#popupQR {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.95);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+#popupQR img {
+  width: 90%;
+  max-width: 400px;
+  border-radius: 10px;
+  animation: zoomIn 0.3s ease;
+}
+
+/* ANIMASI */
+@keyframes glow {
+  0% { box-shadow: 0 0 10px cyan; }
+  50% { box-shadow: 0 0 30px cyan; }
+  100% { box-shadow: 0 0 10px cyan; }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+</style></head><body><div class="header">
+  𝗚𝗿𝗮𝗮𝗦𝘁𝗼𝗿𝗲 — 𝗔𝗹𝗹 𝗣𝗮𝘆𝗺𝗲𝗻𝘁 𝗚𝗿𝗮𝗮𝗦𝘁𝗼𝗿𝗲
+</div><!-- PP --><div class="circle">
+  <img src="https://files.catbox.moe/3hjswy.png">
+</div><h1>𝗚𝗿𝗮𝗮𝗦𝘁𝗼𝗿𝗲</h1>
+<div class="badge">✔ All Payment</div><div class="section-title">𝗘-𝗪𝗔𝗟𝗟𝗘𝗧 𝗧𝗥𝗔𝗡𝗦𝗙𝗘𝗥</div><!-- DANA --><div class="card">
+  <div class="left">
+    <div class="icon dana">𝗗𝗔𝗡𝗔</div>
+    <div class="text">
+      <b></b><br>
+      <span id="dana">**** **** ****</span>
+    </div>
+  </div>
+  <div class="actions">
+    <button onclick="toggle('dana')">👁</button>
+    <button onclick="copyText('dana')">📋</button>
+  </div>
+</div><!-- OVO --><div class="card">
+  <div class="left">
+    <div class="icon ovo">𝗢𝗩𝗢</div>
+    <div class="text">
+      <b></b><br>
+      <span id="ovo">**** **** ****</span>
+    </div>
+  </div>
+  <div class="actions">
+    <button onclick="toggle('ovo')">👁</button>
+    <button onclick="copyText('ovo')">📋</button>
+  </div>
+</div><!-- GOPAY --><div class="card">
+  <div class="left">
+    <div class="icon gopay">𝗚𝗢𝗣𝗔𝗬</div>
+    <div class="text">
+      <b></b><br>
+      <span id="gopay">**** **** ****</span>
+    </div>
+  </div>
+  <div class="actions">
+    <button onclick="toggle('gopay')">👁</button>
+    <button onclick="copyText('gopay')">📋</button>
+  </div>
+</div><div class="section-title">𝗦𝗖𝗔𝗡 𝗤𝗥𝗜𝗦</div><div class="qr">
+  <img src="https://files.catbox.moe/3nos4b.png" onclick="openQR(this.src)">
+</div><!-- POPUP --><div id="popupQR" onclick="this.style.display='none'">
+  <img id="qrFull">
+<audio id="music" autoplay loop muted playsinline>
+  <source src="https://files.catbox.moe/hx5fln.mp3" type="audio/mpeg">
+</audio><script>
+const data = {
+  dana: "085293024864",
+  ovo: "0882003428726",
+  gopay: "085122669896"
+};
+
+function toggle(id) {
+  const el = document.getElementById(id);
+  el.innerText = el.innerText.includes("*") ? data[id] : "**** **** ****";
+}
+
+function copyText(id) {
+  navigator.clipboard.writeText(data[id]);
+  alert("Disalin: " + data[id]);
+}
+
+/* QR POPUP */
+function openQR(src) {
+  document.getElementById("popupQR").style.display = "flex";
+  document.getElementById("qrFull").src = src;
+}
+
+/* MUSIC FADE IN */
+document.addEventListener("click", function () {
+  const music = document.getElementById("music");
+  music.muted = false;
+  music.volume = 0;
+  music.play();
+
+  let volume = 0;
+  const fade = setInterval(() => {
+    if (volume < 1) {
+      volume += 0.05;
+      music.volume = volume;
+    } else {
+      clearInterval(fade);
+    }
+  }, 200);
+}, { once: true });
+
+document.addEventListener("click", startMusic, { once: true });
+document.addEventListener("touchstart", startMusic, { once: true });
+
+function startMusic() {
+const music = document.getElementById("music");
+
+music.muted = false;
+music.volume = 0;
+music.play().catch(() => {});
+
+let volume = 0;
+const fade = setInterval(() => {
+if (volume < 1) {
+volume += 0.05;
+music.volume = volume;
+} else {
+clearInterval(fade);
+}
+}, 200);
+}
+</script></body>
+</html>
